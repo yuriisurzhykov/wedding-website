@@ -197,7 +197,24 @@
     isolation: isolate;
     overflow: hidden;
     contain: paint;
-    background-color: var(--color-bg-base);
+    background-color: hsl(345 62% 17%);
+    /* The opening is dark, so the words and the button on it take light colours. */
+    --color-text-primary: hsl(32 60% 94%);
+    --color-text-secondary: hsl(20 48% 86%);
+    --color-text-muted: hsl(12 34% 74%);
+    --color-secondary: hsl(350 44% 46%);
+    --color-accent: hsl(12 70% 80%);
+    --color-primary: hsl(32 60% 94%);
+    --color-text-on-primary: hsl(345 62% 20%);
+}
+
+/* The names, large and one under another. `!important` wins over the size classes of the heading. */
+.hero-mesh h1 {
+    font-size: clamp(4.4rem, 11vw, 8rem) !important;
+    line-height: .86 !important;
+    letter-spacing: -.02em;
+    max-width: 5ch;
+    margin-inline: auto;
 }
 
 /* Mesh + hue live on ::before so filter does not tint hero typography */
@@ -207,17 +224,12 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    /* Layer 0: lighter blush haze (lower-left); layer 4: stronger blush top — same hue, different weight/place */
-    --hm-c-0: color-mix(in srgb, var(--color-wedding-blush) 22%, transparent);
-    --hm-c-1: color-mix(in srgb, var(--color-primary-light) 88%, transparent);
-    --hm-c-2: color-mix(
-            in srgb,
-            color-mix(in srgb, var(--color-wedding-champagne) 65%, var(--color-wedding-blush) 35%)
-                    82%,
-            transparent
-    );
-    --hm-c-3: color-mix(in srgb, var(--color-bg-base) 96%, white);
-    --hm-c-4: color-mix(in srgb, var(--color-wedding-blush) 36%, transparent);
+    /* Layer 0: a warm light at the lower left; layer 4: the darkest wine at the top. */
+    --hm-c-0: hsl(12 62% 46% / .55);
+    --hm-c-1: hsl(345 66% 30% / .9);
+    --hm-c-2: hsl(338 60% 22% / .9);
+    --hm-c-3: hsl(350 58% 24% / .8);
+    --hm-c-4: hsl(345 70% 11% / .9);
     --hm-x-0: 10%;
     --hm-y-0: 86%;
     --hm-s-start-0: 5%;
@@ -286,11 +298,9 @@
     z-index: 1;
 }
 
+/* The pale flowers were drawn for the light opening. */
 .hero-mesh > .hero-botanical-decor {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
+    display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
