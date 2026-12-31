@@ -1,5 +1,6 @@
 import {cn} from '@shared/lib/cn'
 
+/** Large heading of a section with an optional line under it. Centered unless `centered` is off. */
 export function SectionHeader({
                                   title,
                                   subtitle,
@@ -12,18 +13,20 @@ export function SectionHeader({
     className?: string
 }) {
     return (
-        <div className={cn('mb-12', centered && 'text-center', className)}>
-            <h2 className="font-display text-h2 text-text-primary mb-3">{title}</h2>
+        <div className={cn('mb-12 sm:mb-16', centered && 'text-center', className)}>
+            <h2 className="font-display text-section font-light leading-[.95] tracking-tight text-text-primary text-balance">
+                {title}
+            </h2>
             {subtitle && (
-                <p className="text-text-secondary text-body max-w-(--content-width) mx-auto">
+                <p
+                    className={cn(
+                        'mt-5 max-w-md text-body text-text-secondary text-balance',
+                        centered && 'mx-auto',
+                    )}
+                >
                     {subtitle}
                 </p>
             )}
-            <div className="flex items-center justify-center gap-3 mt-6">
-                <div className="h-px w-16 bg-border"/>
-                <div className="w-1.5 h-1.5 rounded-pill bg-primary" aria-hidden/>
-                <div className="h-px w-16 bg-border"/>
-            </div>
         </div>
     )
 }

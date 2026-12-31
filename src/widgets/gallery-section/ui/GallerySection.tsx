@@ -53,7 +53,7 @@ export async function GallerySection(
         <Section id="gallery" theme={theme} className={className}>
             <div
                 className={cn(
-                    "mx-auto max-w-(--content-width)",
+                    "mx-auto max-w-5xl",
                     contentClassName,
                 )}
             >

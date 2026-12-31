@@ -1,7 +1,7 @@
 import {getTranslations} from "next-intl/server";
 
 import {DeepLinkButton, isPaymentConfigured, PAYMENT_SERVICES,} from "@entities/payments";
-import {Section, SectionHeader, type SectionTheme} from "@shared/ui";
+import {Section, SectionColumns, type SectionTheme} from "@shared/ui";
 
 type Props = Readonly<{
     theme?: SectionTheme;
@@ -16,10 +16,9 @@ export async function DonateSection({theme = "alt"}: Props = {}) {
 
     return (
         <Section id="donate" theme={theme}>
-            <div className="mx-auto max-w-[var(--content-width)]">
-                <SectionHeader title={t("title")} subtitle={t("subtitle")}/>
+            <SectionColumns title={t("title")} subtitle={t("subtitle")}>
                 {services.length > 0 ? (
-                    <ul className="mx-auto mt-10 flex max-w-md flex-col gap-4">
+                    <ul className="flex flex-col gap-4">
                         {services.map((service) => (
                             <li key={service.id}>
                                 <DeepLinkButton service={service}/>
@@ -27,10 +26,10 @@ export async function DonateSection({theme = "alt"}: Props = {}) {
                         ))}
                     </ul>
                 ) : null}
-                <p className="mt-8 text-center text-small text-text-secondary">
+                <p className="mt-6 text-small text-text-secondary">
                     {t("noFees")}
                 </p>
-            </div>
+            </SectionColumns>
         </Section>
     );
 }

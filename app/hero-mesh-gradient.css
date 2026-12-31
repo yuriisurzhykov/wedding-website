@@ -211,7 +211,7 @@
 /* The names, large and one under another. `!important` wins over the size classes of the heading. */
 .hero-mesh h1 {
     font-size: clamp(4.4rem, 11vw, 8rem) !important;
-    line-height: .86 !important;
+    line-height: 1.02 !important;
     letter-spacing: -.02em;
     max-width: 5ch;
     margin-inline: auto;

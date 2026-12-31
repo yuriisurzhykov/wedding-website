@@ -18,7 +18,7 @@ export function Section({
     const bgMap: Record<SectionTheme, string> = {
         base: 'bg-bg-base',
         alt: 'bg-bg-section',
-        dark: 'bg-text-primary',
+        dark: 'bg-bg-base text-text-primary',
     }
 
     return (
