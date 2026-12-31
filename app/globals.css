@@ -5,34 +5,34 @@
     ============================================================ */
 :root {
     /* Warm neutral (cream -> charcoal), everything around 32-42 hue*/
-    --primitive-neutral-0: hsl(42 28% 98%);
-    --primitive-neutral-50: hsl(38 32% 94%);
+    --primitive-neutral-0: hsl(36 44% 97%);
+    --primitive-neutral-50: hsl(32 40% 92%);
     --primitive-neutral-100: hsl(36 26% 89%);
-    --primitive-neutral-200: hsl(34 22% 82%);
+    --primitive-neutral-200: hsl(24 30% 84%);
     --primitive-neutral-300: hsl(32 18% 72%);
-    --primitive-neutral-400: hsl(30 14% 58%);
+    --primitive-neutral-400: hsl(345 8% 46%);
     --primitive-neutral-500: hsl(28 12% 48%);
-    --primitive-neutral-600: hsl(26 10% 40%);
+    --primitive-neutral-600: hsl(345 14% 34%);
     --primitive-neutral-700: hsl(24 9% 32%);
     --primitive-neutral-800: hsl(22 8% 24%);
-    --primitive-neutral-900: hsl(0 0% 25%);
+    --primitive-neutral-900: hsl(345 34% 14%);
     --primitive-neutral-950: hsl(18 10% 12%);
 
     /* Brand color: sage */
-    --primitive-brand-50: hsl(85 22% 96%);
-    --primitive-brand-100: hsl(85 20% 90%);
-    --primitive-brand-200: hsl(85 18% 80%);
-    --primitive-brand-300: hsl(85 16% 68%);
-    --primitive-brand-400: hsl(85 15% 56%);
-    --primitive-brand-500: hsl(85 15% 45%);
-    --primitive-brand-600: hsl(85 18% 38%);
-    --primitive-brand-700: hsl(85 20% 30%);
+    --primitive-brand-50: hsl(350 50% 96%);
+    --primitive-brand-100: hsl(350 45% 91%);
+    --primitive-brand-200: hsl(350 42% 82%);
+    --primitive-brand-300: hsl(350 40% 70%);
+    --primitive-brand-400: hsl(348 44% 50%);
+    --primitive-brand-500: hsl(345 62% 27%);
+    --primitive-brand-600: hsl(345 62% 24%);
+    --primitive-brand-700: hsl(345 64% 18%);
     --primitive-brand-800: hsl(85 22% 22%);
     --primitive-brand-900: hsl(85 24% 14%);
     --primitive-brand-950: hsl(85 26% 8%);
 
     /* Invitation accents */
-    --primitive-accent-dusty-pink: hsl(350 30% 85%);
+    --primitive-accent-dusty-pink: hsl(8 58% 80%);
     --primitive-accent-coral: hsl(355 60% 80%);
     --primitive-accent-yellow: hsl(45 80% 60%);
     --primitive-accent-lily: hsl(0 0% 100%);
