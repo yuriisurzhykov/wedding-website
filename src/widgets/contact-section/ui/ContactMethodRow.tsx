@@ -3,7 +3,7 @@ import type {ContactMethodRowModel} from '../model/types'
 import {CONTACT_SECTION_LINK_CLASSNAME} from './contact-link-classname'
 
 const LABEL_CLASSNAME =
-    'mb-2 text-small font-medium uppercase tracking-wide text-text-secondary'
+    'mb-1 text-small text-text-secondary'
 
 type Props = ContactMethodRowModel
 
@@ -19,7 +19,7 @@ export function ContactMethodRow({label, text, href}: Props) {
                     {text}
                 </a>
             ) : (
-                <span className="text-body text-text-primary">{text}</span>
+                <span className="font-display text-statement text-text-primary">{text}</span>
             )}
         </li>
     )

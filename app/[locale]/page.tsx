@@ -1,4 +1,3 @@
-import {getViewerGuestAccountIdFromServerCookies} from '@features/guest-session/server'
 import {getResolvedGuestSchedule} from '@features/wedding-schedule'
 import {
     FeatureGate,
@@ -6,10 +5,7 @@ import {
     SectionFeaturePreview,
 } from '@features/site-settings/client'
 import {getSiteSettingsCached} from '@features/site-settings'
-import {
-    alignHomeThemesAfterSkippedRsvpBand,
-    homeSectionThemeAt,
-} from '@shared/lib/home-section-themes'
+import {HOME_SECTION_THEMES} from '@shared/lib/home-section-themes'
 import {ContactSection} from '@widgets/contact-section'
 import {DonateSection} from '@widgets/donate-section'
 import {DressCodeSection} from '@widgets/dresscode-section'
@@ -23,10 +19,6 @@ import {WishesSection} from '@widgets/wishes-section'
 import {getLocale} from 'next-intl/server'
 
 export default async function Home() {
-    const viewerGuestAccountId = await getViewerGuestAccountIdFromServerCookies()
-    /** Matches client `RsvpSectionGate`: no RSVP band when guest session cookie is present. */
-    const rsvpSlotSkippedOnHome = viewerGuestAccountId !== null
-
     const locale = await getLocale()
     const [siteSettings, resolvedSchedule] = await Promise.all([
         getSiteSettingsCached(),
@@ -40,111 +32,90 @@ export default async function Home() {
     const scheduleHeaders = resolvedSchedule.sectionHeaders
     const scheduleItems = showScheduleSection ? resolvedSchedule.items : []
 
-    let sectionIndex = 0
-    const nextSectionTheme = () => homeSectionThemeAt(sectionIndex++)
     const showOurStory = siteSettings.capabilities.ourStory !== 'hidden'
-
-    const themeWelcome = nextSectionTheme()
-    const themeSchedule = showScheduleSection ? nextSectionTheme() : null
-    const themeDress = nextSectionTheme()
-    const themeOurStory = showOurStory ? nextSectionTheme() : null
-    const themeRsvp = showRsvpSection ? nextSectionTheme() : null
-    const themeGallery = showGallerySection ? nextSectionTheme() : null
-    const themeWishes = showWishesSection ? nextSectionTheme() : null
-    const themeDonate = nextSectionTheme()
-    const themeContact = nextSectionTheme()
-    const postRsvp = alignHomeThemesAfterSkippedRsvpBand(
-        rsvpSlotSkippedOnHome || !showRsvpSection,
-        {
-            gallery: themeGallery ?? themeWishes ?? themeDonate,
-            wishes: themeWishes ?? themeGallery ?? themeDonate,
-            donate: themeDonate,
-            contact: themeContact,
-        },
-    )
 
     return (
         <>
             <HeroSection/>
-            <WelcomeSection theme={themeWelcome}/>
-            {showScheduleSection && themeSchedule !== null ? (
+            <WelcomeSection theme={HOME_SECTION_THEMES.welcome}/>
+            {showScheduleSection ? (
                 <FeatureGate
                     capability="scheduleSection"
                     preview={
                         <SectionFeaturePreview
                             sectionId="schedule"
-                            theme={themeSchedule}
+                            theme={HOME_SECTION_THEMES.schedule}
                             messageNamespace="schedule"
                         />
                     }
                 >
                     <ScheduleSection
                         items={scheduleItems}
-                        theme={themeSchedule}
+                        theme={HOME_SECTION_THEMES.schedule}
                         headerTitle={scheduleHeaders.title}
                         headerSubtitle={scheduleHeaders.subtitle}
                         emphasisBadgeText={scheduleHeaders.emphasisBadge}
                     />
                 </FeatureGate>
             ) : null}
-            <DressCodeSection theme={themeDress}/>
-            {showOurStory && themeOurStory !== null ? (
+            <DressCodeSection theme={HOME_SECTION_THEMES.dressCode}/>
+            {showOurStory ? (
                 <FeatureGate
                     capability="ourStory"
                     preview={
                         <SectionFeaturePreview
                             sectionId="story"
-                            theme={themeOurStory}
+                            theme={HOME_SECTION_THEMES.story}
                             messageNamespace="story"
                         />
                     }
                 >
-                    <OurStorySection theme={themeOurStory}/>
+                    <OurStorySection theme={HOME_SECTION_THEMES.story}/>
                 </FeatureGate>
             ) : null}
-            {showRsvpSection && themeRsvp !== null ? (
+            {showRsvpSection ? (
                 <FeatureGate
                     capability="rsvp"
                     preview={
                         <SectionFeaturePreview
                             sectionId="rsvp"
-                            theme={themeRsvp}
+                            theme={HOME_SECTION_THEMES.rsvp}
                             messageNamespace="rsvp"
                         />
                     }
                 >
                     <RsvpSectionGate>
-                        <RsvpSection theme={themeRsvp}/>
+                        <RsvpSection theme={HOME_SECTION_THEMES.rsvp}/>
                     </RsvpSectionGate>
                 </FeatureGate>
             ) : null}
-            {showGallerySection && themeGallery !== null ? (
-                <GalleryHomeGate theme={postRsvp.gallery}>
+            {showGallerySection ? (
+                <GalleryHomeGate theme={HOME_SECTION_THEMES.gallery}>
                     <GallerySection
                         presentation="preview"
-                        theme={postRsvp.gallery}
+                        theme={HOME_SECTION_THEMES.gallery}
                     />
                 </GalleryHomeGate>
             ) : null}
-            {showWishesSection && themeWishes !== null ? (
+            {showWishesSection ? (
                 <FeatureGate
                     capability="wishSubmit"
                     preview={
                         <SectionFeaturePreview
                             sectionId="wishes"
-                            theme={postRsvp.wishes}
+                            theme={HOME_SECTION_THEMES.wishes}
                             messageNamespace="wishes"
                         />
                     }
                 >
                     <WishesSection
                         presentation="preview"
-                        theme={postRsvp.wishes}
+                        theme={HOME_SECTION_THEMES.wishes}
                     />
                 </FeatureGate>
             ) : null}
-            <DonateSection theme={postRsvp.donate}/>
-            <ContactSection theme={postRsvp.contact}/>
+            <DonateSection theme={HOME_SECTION_THEMES.donate}/>
+            <ContactSection theme={HOME_SECTION_THEMES.contact}/>
         </>
     )
 }

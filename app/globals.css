@@ -172,6 +172,8 @@
 
     /* Кастомные размеры сайта */
     --text-hero: clamp(2.5rem, 8vw, 6rem);
+    --text-section: clamp(2.75rem, 6vw, 5rem);
+    --text-statement: clamp(1.5rem, 2.6vw, 2.25rem);
     --text-h1: clamp(1.75rem, 4vw, 3rem);
     --text-h2: clamp(1.25rem, 2.5vw, 2rem);
     --text-h3: clamp(1rem, 1.5vw, 1.5rem);
@@ -243,19 +245,27 @@
     }
 }
 
+/* Wine sections: the same dark ground as the opening, with light words and an ivory button. */
 [data-theme="dark-section"] {
-    --color-surface-primary: var(--primitive-neutral-900);
-    --color-surface-secondary: hsl(22 10% 20%);
-    --color-surface-elevated: hsl(22 10% 24%);
-    --color-text-primary: var(--primitive-neutral-50);
-    --color-text-secondary: hsl(30 12% 72%);
-    --color-text-muted: hsl(30 10% 58%);
-    --color-border-default: color-mix(in srgb, var(--primitive-neutral-0) 14%, transparent);
+    --color-surface-primary: hsl(345 62% 15%);
+    --color-surface-secondary: hsl(345 56% 19%);
+    --color-surface-elevated: hsl(345 52% 21%);
+    --color-text-primary: hsl(32 60% 94%);
+    --color-text-secondary: hsl(20 48% 86%);
+    --color-text-muted: hsl(12 34% 74%);
+    --color-border-default: hsl(12 60% 80% / .24);
+    --color-border-strong: hsl(12 60% 80% / .4);
 
     --color-bg-base: var(--color-surface-primary);
     --color-bg-section: var(--color-surface-secondary);
     --color-bg-card: var(--color-surface-elevated);
     --color-border: var(--color-border-default);
+
+    --color-primary: hsl(32 60% 94%);
+    --color-primary-dark: hsl(12 70% 84%);
+    --color-text-on-primary: hsl(345 62% 20%);
+    --color-status-danger: hsl(8 90% 80%);
+    --color-status-danger-subtle: hsl(355 60% 26%);
 }
 
 html {

@@ -1,4 +1,4 @@
-import {SectionHeader} from '@shared/ui'
+import {SectionColumns} from '@shared/ui'
 
 import type {ContactSectionBodyProps} from '../model/types'
 
@@ -16,12 +16,11 @@ export function ContactSectionBody(
     }: ContactSectionBodyProps
 ) {
     return (
-        <div className="mx-auto max-w-(--content-width)">
-            <SectionHeader title={title} subtitle={subtitle}/>
-            <ul className="mx-auto mt-10 flex max-w-md flex-col items-center gap-8 text-center">
+        <SectionColumns title={title} subtitle={subtitle}>
+            <ul className="flex flex-col gap-10">
                 <ContactMethodRow {...phone} />
                 <ContactMethodRow {...email} />
             </ul>
-        </div>
+        </SectionColumns>
     )
 }

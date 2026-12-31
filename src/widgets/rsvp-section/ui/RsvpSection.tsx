@@ -1,6 +1,6 @@
 import {getLocale, getTranslations} from "next-intl/server";
 
-import {Section, SectionHeader, type SectionTheme} from "@shared/ui";
+import {Section, SectionColumns, type SectionTheme} from "@shared/ui";
 import {formatRsvpDeadlineLine} from '@shared/lib/wedding-calendar'
 
 import {RsvpSectionForm} from "./RsvpSectionForm";
@@ -19,13 +19,9 @@ export async function RsvpSection({theme = "base"}: Props = {}) {
 
     return (
         <Section id="rsvp" theme={theme}>
-            <div className="mx-auto max-w-[var(--content-width)]">
-                <SectionHeader
-                    title={t("title")}
-                    subtitle={t("subtitle", {deadline})}
-                />
+            <SectionColumns title={t("title")} subtitle={t("subtitle", {deadline})}>
                 <RsvpSectionForm/>
-            </div>
+            </SectionColumns>
         </Section>
     );
 }

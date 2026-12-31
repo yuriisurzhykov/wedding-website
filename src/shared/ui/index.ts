@@ -25,6 +25,7 @@ export {
 export type {PhotoUploadAdapter, PhotoUploaderGuestSession} from './PhotoUploader'
 export {Section} from './Section'
 export type {SectionTheme} from './Section'
+export {SectionColumns} from './SectionColumns'
 export {SectionHeader} from './SectionHeader'
 export {Surface} from './Surface'
 export type {SurfaceVariant} from './Surface'

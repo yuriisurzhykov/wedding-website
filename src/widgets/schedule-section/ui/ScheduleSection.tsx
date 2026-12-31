@@ -1,6 +1,6 @@
 import {getLocale, getTranslations} from "next-intl/server";
 
-import {Section, SectionHeader, type SectionTheme} from "@shared/ui";
+import {Section, SectionColumns, type SectionTheme} from "@shared/ui";
 import {type ScheduleItem} from "@shared/lib/wedding-calendar";
 
 import {ScheduleTimeline} from "./ScheduleTimeline";
@@ -37,13 +37,13 @@ export async function ScheduleSection({
 
     return (
         <Section id="schedule" theme={theme}>
-            <SectionHeader title={title} subtitle={subtitle}/>
-
-            <ScheduleTimeline
-                items={items}
-                locale={locale}
-                emphasisBadgeLabel={emphasisBadgeLabel}
-            />
+            <SectionColumns title={title} subtitle={subtitle}>
+                <ScheduleTimeline
+                    items={items}
+                    locale={locale}
+                    emphasisBadgeLabel={emphasisBadgeLabel}
+                />
+            </SectionColumns>
         </Section>
     );
 }
